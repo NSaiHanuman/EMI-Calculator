@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMI Calculator</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      width: 750px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .left, .right {
+      flex: 1;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .input-group i {
+      margin-right: 8px;
+      color: #007bff;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .result-box {
+      padding: 20px;
+      border-radius: 12px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      display: none;
+    }
+
+    .result-box h2 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    .result-item {
+      font-size: 18px;
+      margin: 12px 0;
+      padding: 10px;
+      border-radius: 8px;
+      background: #eef2f7;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .result-item i {
+      color: #28a745;
+      font-size: 20px;
+    }
+
+    .emi { color: #007bff; font-weight: bold; }
+    .total { color: #28a745; font-weight: bold; }
+    .interest { color: #e74c3c; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left: Inputs -->
+    <div class="left">
+      <h1><i class="fa-solid fa-calculator"></i> EMI Calculator</h1>
+      
+      <div class="input-group">
+        <label for="principal"><i class="fa-solid fa-money-bill-wave"></i> Loan Amount (₹):</label>
+        <input type="number" id="principal" placeholder="Enter amount">
+      </div>
+      
+      <div class="input-group">
+        <label for="rate"><i class="fa-solid fa-percent"></i> Annual Interest Rate (%):</label>
+        <input type="number" id="rate" step="0.1" placeholder="Enter rate">
+      </div>
+      
+      <div class="input-group">
+        <label for="years"><i class="fa-solid fa-clock"></i> Loan Tenure (Years):</label>
+        <input type="number" id="years" placeholder="Enter years">
+      </div>
+      
+      <button onclick="calculateEMI()"><i class="fa-solid fa-play"></i> Calculate EMI</button>
+    </div>
+
+    <!-- Right: Results -->
+    <div class="right">
+      <div id="result" class="result-box">
+        <h2><i class="fa-solid fa-list"></i> Loan Details</h2>
+        <div class="result-item"><i class="fa-solid fa-calendar-day"></i> <span id="monthlyEmi" class="emi"></span></div>
+        <div class="result-item"><i class="fa-solid fa-sack-dollar"></i> <span id="totalPayment" class="total"></span></div>
+        <div class="result-item"><i class="fa-solid fa-coins"></i> <span id="totalInterest" class="interest"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculateEMI() {
+      let principal = document.getElementById("principal").value;
+      let annualRate = document.getElementById("rate").value;
+      let years = document.getElementById("years").value;
+
+      if (principal === "" || annualRate === "" || years === "") {
+        alert("⚠️ Please fill all fields!");
+        return;
+      }
+
+      principal = parseFloat(principal);
+      annualRate = parseFloat(annualRate);
+      years = parseInt(years);
+
+      let months = years * 12;
+      let monthlyRate = (annualRate / 12) / 100;
+
+      let emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) /
+                (Math.pow(1 + monthlyRate, months) - 1);
+
+      let totalPayment = emi * months;
+      let totalInterest = totalPayment - principal;
+
+      // Display results
+      document.getElementById("monthlyEmi").innerText = `Monthly EMI: ₹${emi.toFixed(2)}`;
+      document.getElementById("totalPayment").innerText = `Total Payment: ₹${totalPayment.toFixed(2)}`;
+      document.getElementById("totalInterest").innerText = `Total Interest: ₹${totalInterest.toFixed(2)}`;
+
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>
