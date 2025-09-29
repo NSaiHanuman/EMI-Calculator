@@ -2,70 +2,69 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-A clean, responsive, single-page web application designed to calculate the **Equal Monthly Installment (EMI)** for any loan. It's built entirely with client-side technologies, making it fast, light, and easy to deploy.
+A clean, responsive, single-page application built with vanilla JavaScript, HTML, and CSS to calculate the **Equal Monthly Installment (EMI)** for any loan.
 
-## ✨ Key Features
+## ✨ Features
 
-* **Accurate Calculation:** Implements the standard financial formula to compute the EMI, Total Interest Payable, and Total Payment.
-* **Intuitive Interface:** A clean, two-column layout ensures a straightforward process for inputting loan details and viewing results.
-* **Minimalist Stack:** Built using only **HTML, CSS, and vanilla JavaScript**, requiring no server-side components.
-* **Responsive Design:** Styled to look great and function seamlessly on both desktop and mobile devices.
+* **Standard EMI Calculation:** Accurately computes EMI, Total Interest Payable, and Total Payment based on the principal amount, annual interest rate, and loan tenure.
+* **Intuitive Interface:** A simple, side-by-side layout for inputs and results, providing a clear user experience.
+* **Minimalist Stack:** Built using only client-side technologies (HTML, CSS, JavaScript) with no external frameworks.
+* **Modern Design:** Utilizes CSS gradients and shadows for a contemporary, clean look.
 
 ---
 
 ## 🚀 Getting Started
 
-Since this is a client-side application, you can run it instantly in any web browser.
+Since this is a client-side application, running it is straightforward.
 
 ### Prerequisites
 
-You only need a modern web browser (like Chrome, Firefox, Safari, or Edge).
+You need a modern web browser (Chrome, Firefox, Safari, Edge).
 
-### Running Locally
+### Installation & Execution
 
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/YourUsername/emi-calculator.git](https://github.com/YourUsername/emi-calculator.git)
-    cd emi-calculator
+    git clone [https://github.com/NSaiHanuman/EMI-Calculator.git](https://github.com/NSaiHanuman/EMI-Calculator.git)
+    cd EMI-Calculator
     ```
-    *(Replace `YourUsername/emi-calculator` with the actual path if you've uploaded it.)*
-2.  **Open the file:** Locate the `index.html` file in the folder and open it directly with your web browser.
+2.  **Open the file:** Open the `index.html` file directly in your web browser.
 
 ### How to Use
 
-1.  **Loan Amount (₹):** Enter the principal amount you intend to borrow (e.g., `500000`).
-2.  **Annual Interest Rate (%):** Enter the yearly interest rate (e.g., `7.5`).
-3.  **Loan Tenure (Years):** Enter the duration of the loan (e.g., `5`).
+1.  **Enter Loan Amount (Principal):** The total amount borrowed (e.g., `1000000`).
+2.  **Enter Annual Interest Rate (%):** The yearly rate offered by the lender (e.g., `8.5`).
+3.  **Enter Loan Tenure (Years):** The duration of the loan (e.g., `20`).
 4.  Click the **Calculate EMI** button.
 
-The **Loan Details** section will instantly update, showing your monthly EMI, the total amount you will pay, and the total interest cost.
+The results will instantly appear, displaying the monthly EMI, the total amount you will pay over the loan period, and the total interest accrued.
 
 ---
 
-## 📐 The Formula
+## 🛠️ Calculation Logic
 
-The calculator uses the standard mathematical formula for EMI:
+The calculator implements the standard EMI formula:
 
 $$\text{EMI} = \frac{P \times r \times (1 + r)^n}{(1 + r)^n - 1}$$
 
-Where the input variables are converted as follows:
-* $P$ = **Principal Loan Amount**
-* $r$ = **Monthly Interest Rate** (Annual Rate $\div$ 12 $\div$ 100)
-* $n$ = **Loan Tenure in Months** (Years $\times$ 12)
+Where:
+* $P$ = Principal Loan Amount
+* $r$ = Monthly Interest Rate (Annual Rate / 12 / 100)
+* $n$ = Loan Tenure in Months (Years $\times$ 12)
+
+The JavaScript converts the annual rate and tenure in years into their monthly equivalents before performing the calculation using `Math.pow()`.
 
 ---
 
 ## 💻 Tech Stack
 
-| Technology | Role |
-| :--- | :--- |
-| **HTML5** | Application structure. |
-| **CSS3** | Styling, layout, and background gradient design. |
-| **Vanilla JavaScript** | Calculation logic and DOM manipulation. |
-| **Font Awesome** | Input and result icons ($\text{fa-solid}$). |
+* **HTML5:** Structure and Semantics.
+* **CSS3:** Styling and Layout (Flexbox & custom gradient background).
+* **Vanilla JavaScript (ES6+):** All calculation and DOM manipulation logic.
+* **Font Awesome:** Used for input and result icons.
 
 ---
 
 ## 📄 License
 
-This project is open-source and available under the **MIT License**.
+This project is licensed under the **MIT License**.
